@@ -40,7 +40,7 @@ module "server" {
 	vm_name = "myserver1"
 	vm_size = "Standard_B1s"
 	vm_username = "myadmin"
-	vm_pass = "Mydevops@1234"
+	vm_pass = var.vm_admin_password
 	tags = local.tags
 	nic_name = "myserver1-nic1"
 
@@ -50,5 +50,17 @@ module "sql" {
 	source = "./modules/sql/"
 	rg_location = "${var.rgloc}"
 	rg_name = "${var.rgname}"
+	sql_admin_password = var.sql_admin_password
 
+}
+
+# Secrets are passed at run time, e.g. TF_VAR_vm_admin_password / TF_VAR_sql_admin_password.
+variable "vm_admin_password" {
+  type      = string
+  sensitive = true
+}
+
+variable "sql_admin_password" {
+  type      = string
+  sensitive = true
 }

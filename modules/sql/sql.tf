@@ -4,7 +4,7 @@ resource "azurerm_mssql_server" "sql" {
   location                     = "${var.rg_location}"
   version                      = "12.0"
   administrator_login          = "mradministrator"
-  administrator_login_password = "thisIsDog11"
+  administrator_login_password = var.sql_admin_password
 
   tags = {
     environment = "production"

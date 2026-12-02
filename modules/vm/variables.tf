@@ -4,7 +4,9 @@ variable "vm_subnet_id" {}
 variable "vm_name" {}
 variable "vm_size" {}
 variable "vm_username" {}
-variable "vm_pass" {}
+variable "vm_pass" {
+  sensitive = true
+}
 variable "tags" {
         type = map
 }

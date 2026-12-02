@@ -32,7 +32,7 @@ resource "azurerm_virtual_machine" "myvm" {
   os_profile {
     computer_name  = "${var.vm_name}"
     admin_username = "${var.vm_username}"
-    admin_password = "${var.vm_pass}"
+    admin_password = var.vm_pass
   }
   os_profile_linux_config {
     disable_password_authentication = false
